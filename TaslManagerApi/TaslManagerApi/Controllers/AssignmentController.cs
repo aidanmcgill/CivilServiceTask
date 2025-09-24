@@ -1,0 +1,38 @@
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using TaskManagerApi.Model.Domain;
+using TaskManagerApi.Model.Dtos;
+using TaskManagerApi.Repositories;
+
+namespace TaskManagerApi.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AssignmentController : ControllerBase
+    {
+        private readonly IAssignmentRepository assignmentRepository;
+        private readonly IMapper mapper;
+
+        public AssignmentController(IAssignmentRepository assignmentRepository, IMapper mapper)
+        {
+            this.assignmentRepository = assignmentRepository;
+            this.mapper = mapper;
+        }
+
+        [HttpPost] 
+        public async Task<IActionResult> Create([FromBody] CreateAssignmentDto createAssignmentDto)
+        {
+            Assignment assignment = mapper.Map<Assignment>(createAssignmentDto);
+            if (assignment == null) { return BadRequest(); };
+
+            await assignmentRepository.CreateAssignmentAsync(assignment);
+
+            ReturnAssignmentDto assignmentDto = mapper.Map<ReturnAssignmentDto>(assignment);
+
+            return Ok(assignmentDto);
+
+        }
+    }
+}

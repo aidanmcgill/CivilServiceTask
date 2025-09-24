@@ -1,9 +1,9 @@
-﻿﻿﻿using TaskManagerApi.Data;
+﻿using TaskManagerApi.Data;
 using TaskManagerApi.Model.Domain;
 
 namespace TaskManagerApi.Repositories
 {
-    public class SQLAssignmentRepository : IAssignmentRepository    
+    public class SQLAssignmentRepository : IAssignmentRepository
     {
         private readonly TaskManagerDbContext dbContext;
 
@@ -12,9 +12,20 @@ namespace TaskManagerApi.Repositories
             this.dbContext = dbContext;
         }
 
-        public Task<Assignment?> CreateAssignmentAsync(Assignment assignment)
+        public async Task<Assignment?> CreateAssignmentAsync(Assignment assignment)
         {
-            throw new NotImplementedException();
+            try
+            {
+                assignment.Created = DateTime.UtcNow;
+                await dbContext.AddAsync(assignment);
+                await dbContext.SaveChangesAsync();
+                return assignment;
+            }
+            catch (Exception ex)
+            {
+                //TODO log exeption
+                return null;
+            }
         }
 
         public Task<Assignment?> DeleteAssignmentAsync(Guid assignmentId)
