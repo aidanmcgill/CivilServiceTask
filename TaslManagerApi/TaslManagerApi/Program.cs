@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using TaskManagerApi.Data;
 using TaskManagerApi.Mappings;
+using TaskManagerApi.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +16,8 @@ builder.Services.AddDbContext<TaskManagerDbContext>(options =>
         builder.Configuration.GetConnectionString("TaskManagerConnectionStrings")
     )
 );
+
+builder.Services.AddScoped<IAssignmentRepository, SQLAssignmentRepository>();
 
 builder.Services.AddAutoMapper(cfg =>
 {
