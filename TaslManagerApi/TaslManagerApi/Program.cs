@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using TaskManagerApi.Data;
+using TaskManagerApi.Mappings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,11 @@ builder.Services.AddDbContext<TaskManagerDbContext>(options =>
         builder.Configuration.GetConnectionString("TaskManagerConnectionStrings")
     )
 );
+
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile(new AutoMapperProfiles());
+});
 
 var app = builder.Build();
 
