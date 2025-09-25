@@ -41,5 +41,15 @@ namespace TaskManagerApi.Controllers
             List<Assignment> assignments = await assignmentRepository.GetAllAssignmentsAsync();
             return Ok(mapper.Map<List<ReturnAssignmentDto>>(assignments));
         }
+
+        [HttpGet]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> GetById([FromRoute] Guid id)
+        {
+            Assignment? assignment = await assignmentRepository.GetAssignmentByIdAsync(id);
+            if (assignment == null) { return NotFound(); } 
+            
+            return Ok(mapper.Map<ReturnAssignmentDto>(assignment));
+        }
     }
 }

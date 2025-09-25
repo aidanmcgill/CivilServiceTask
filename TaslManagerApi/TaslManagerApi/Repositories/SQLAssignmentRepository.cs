@@ -35,14 +35,12 @@ namespace TaskManagerApi.Repositories
         }
         public async Task<List<Assignment>> GetAllAssignmentsAsync()
         {
-
             return await dbContext.Assignments.ToListAsync();
-
         }
 
-        public Task<Assignment?> GetAssignmentByIdAsync(Guid assignmentId)
+        public async Task<Assignment?> GetAssignmentByIdAsync(Guid assignmentId)
         {
-            throw new NotImplementedException();
+            return await dbContext.Assignments.FirstOrDefaultAsync(x => x.Id == assignmentId);
         }
 
         public Task<Assignment?> UpdateAssignmentStatusAsync(Guid assignmentId, int assignmentStatus)
