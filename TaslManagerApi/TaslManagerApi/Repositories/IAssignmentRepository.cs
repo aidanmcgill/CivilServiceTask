@@ -1,9 +1,8 @@
-﻿﻿﻿using TaskManagerApi.Model.Domain;
-
+﻿﻿using TaskManagerApi.Model.Domain;
 namespace TaskManagerApi.Repositories
 {
-    public interface IAssignmentRepository    {
-        /// <summary>
+    public interface IAssignmentRepository
+    {        /// <summary>
         /// Create Assignment
         /// </summary>
         /// <param name="assignment"></param>

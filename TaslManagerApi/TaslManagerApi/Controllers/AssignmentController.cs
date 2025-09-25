@@ -25,13 +25,13 @@ namespace TaskManagerApi.Controllers
         public async Task<IActionResult> Create([FromBody] CreateAssignmentDto createAssignmentDto)
         {
             Assignment assignment = mapper.Map<Assignment>(createAssignmentDto);
-            if (assignment == null) { return BadRequest(); };
 
-            await assignmentRepository.CreateAssignmentAsync(assignment);
+            Assignment? createdAssignment = await assignmentRepository.CreateAssignmentAsync(assignment);
 
-            ReturnAssignmentDto assignmentDto = mapper.Map<ReturnAssignmentDto>(assignment);
+            if (createdAssignment == null) { return StatusCode(500, "Failed to create assignment"); }
+            ReturnAssignmentDto assignmentDto = mapper.Map<ReturnAssignmentDto>(createdAssignment);
 
-            return Ok(assignmentDto);
+            return CreatedAtAction(nameof(GetById), new { id = createdAssignment.Id }, assignmentDto);
 
         }
 
