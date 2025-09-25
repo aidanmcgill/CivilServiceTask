@@ -51,5 +51,15 @@ namespace TaskManagerApi.Controllers
             
             return Ok(mapper.Map<ReturnAssignmentDto>(assignment));
         }
+
+        [HttpPut]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> UpdateStatus([FromRoute] Guid id, [FromBody] int Status)
+        {
+            Assignment? updatedAssignment = await assignmentRepository.UpdateAssignmentStatusAsync(id, Status);
+            if (updatedAssignment == null) { return NotFound(); }
+
+            return Ok(mapper.Map<ReturnAssignmentDto>(updatedAssignment));
+        }
     }
 }

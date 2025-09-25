@@ -43,9 +43,15 @@ namespace TaskManagerApi.Repositories
             return await dbContext.Assignments.FirstOrDefaultAsync(x => x.Id == assignmentId);
         }
 
-        public Task<Assignment?> UpdateAssignmentStatusAsync(Guid assignmentId, int assignmentStatus)
+        public async Task<Assignment?> UpdateAssignmentStatusAsync(Guid assignmentId, int assignmentStatus)
         {
-            throw new NotImplementedException();
+            Assignment? assignment = await dbContext.Assignments.FirstOrDefaultAsync(x => x.Id == assignmentId);
+            if (assignment == null) {  return null; }
+
+            assignment.Status = assignmentStatus;
+            await dbContext.SaveChangesAsync();
+            
+            return assignment;
         }
     }
 }
