@@ -1,4 +1,5 @@
-﻿using TaskManagerApi.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using TaskManagerApi.Data;
 using TaskManagerApi.Model.Domain;
 
 namespace TaskManagerApi.Repositories
@@ -32,9 +33,11 @@ namespace TaskManagerApi.Repositories
         {
             throw new NotImplementedException();
         }
-        public Task<List<Assignment>> GetAllAssignmentsAsync()
+        public async Task<List<Assignment>> GetAllAssignmentsAsync()
         {
-            throw new NotImplementedException();
+
+            return await dbContext.Assignments.ToListAsync();
+
         }
 
         public Task<Assignment?> GetAssignmentByIdAsync(Guid assignmentId)

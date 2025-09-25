@@ -34,5 +34,12 @@ namespace TaskManagerApi.Controllers
             return Ok(assignmentDto);
 
         }
+
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            List<Assignment> assignments = await assignmentRepository.GetAllAssignmentsAsync();
+            return Ok(mapper.Map<List<ReturnAssignmentDto>>(assignments));
+        }
     }
 }
