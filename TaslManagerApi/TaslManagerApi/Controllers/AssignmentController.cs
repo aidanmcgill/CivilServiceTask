@@ -61,5 +61,15 @@ namespace TaskManagerApi.Controllers
 
             return Ok(mapper.Map<ReturnAssignmentDto>(updatedAssignment));
         }
+
+        [HttpDelete]
+        [Route("{id:Guid}")]
+        public async Task<IActionResult> Delete([FromRoute] Guid id)
+        {
+            Assignment? assignment = await assignmentRepository.DeleteAssignmentAsync(id);
+            if ( assignment == null ) { return NotFound(); }
+
+            return Ok(mapper.Map<ReturnAssignmentDto>(assignment));
+        }
     }
 }

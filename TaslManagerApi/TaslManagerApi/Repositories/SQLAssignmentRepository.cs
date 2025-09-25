@@ -29,9 +29,15 @@ namespace TaskManagerApi.Repositories
             }
         }
 
-        public Task<Assignment?> DeleteAssignmentAsync(Guid assignmentId)
+        public async Task<Assignment?> DeleteAssignmentAsync(Guid assignmentId)
         {
-            throw new NotImplementedException();
+            Assignment? assignment = await dbContext.Assignments.FirstOrDefaultAsync(x => x.Id == assignmentId);
+            if (assignment == null) { return null; }
+
+            dbContext.Assignments.Remove(assignment);
+            await dbContext.SaveChangesAsync();
+            return assignment;
+
         }
         public async Task<List<Assignment>> GetAllAssignmentsAsync()
         {
